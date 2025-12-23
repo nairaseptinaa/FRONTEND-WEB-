@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Orangutan Kalimantan",
+    "habitat": "Hutan hujan tropis",
+    "diet": "Buah, daun, dan serangga kecil",
+    "geo_range": "Pulau Kalimantan, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1570032257809-727a3720db7a?w=600"
+  },
+  {
+    "name": "Harimau Sumatera",
+    "habitat": "Hutan dataran rendah dan pegunungan",
+    "diet": "Daging (karnivora)",
+    "geo_range": "Pulau Sumatera, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600"
+  },
+  {
+    "name": "Badak Jawa",
+    "habitat": "Taman Nasional Ujung Kulon",
+    "diet": "Ranting muda, daun, dan buah",
+    "geo_range": "Banten, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1595433562696-f29c0c0d1d7a?w=600"
+  },
+  {
+    "name": "Burung Cendrawasih",
+    "habitat": "Hutan hujan tropis Papua",
+    "diet": "Buah dan serangga kecil",
+    "geo_range": "Papua, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1600240649798-c9c79973f5f1?w=600"
+  },
+  {
+    "name": "Gajah Sumatera",
+    "habitat": "Hutan dataran rendah",
+    "diet": "Rumput dan dedaunan",
+    "geo_range": "Sumatera, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1581888227599-779811939961?w=600"
+  },
+  {
+    "name": "Elang Jawa",
+    "habitat": "Hutan pegunungan Jawa",
+    "diet": "Burung kecil, reptil, dan mamalia kecil",
+    "geo_range": "Pulau Jawa, Indonesia",
+    "image_link": "https://images.unsplash.com/photo-1516117172878-fd2c41f4a759?w=600"
+  }
+]

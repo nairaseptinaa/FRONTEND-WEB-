@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WildLife Organisation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7faf5]">
+
+    <!-- NAVBAR -->
+    <header class="bg-emerald-900 text-white fixed w-full z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold">🦉 WildLife</h1>
+
+            <!-- Desktop nav -->
+            <nav class="hidden md:flex gap-6 text-sm">
+                <a href="index.html" class="hover:text-amber-300 font-semibold">Home</a>
+                <a href="#about" class="hover:text-amber-300">About</a>
+                <a href="#vision" class="hover:text-amber-300">Visi Misi</a>
+                <a href="programs.html" class="hover:text-amber-300">Program</a>
+                <a href="species.html" class="hover:text-amber-300">Satwa</a>
+                <a href="donasi.html" class="hover:text-amber-300">Donasi</a>
+
+                <!-- Tambahan sesuai permintaan -->
+                <a href="org.html" class="hover:text-amber-300">Organisasi</a>
+            </nav>
+
+            <!-- Mobile nav -->
+            <button onclick="toggleMenu()"
+                class="md:hidden text-white focus:outline-none text-2xl">
+                ☰
+            </button>
+        </div>
+
+        <!-- Drawer -->
+        <div id="mobileMenu" class="hidden bg-emerald-800 md:hidden px-6 pb-4">
+            <a href="index.html" class="block py-2 text-white">Home</a>
+            <a href="#about" class="block py-2 text-white">About</a>
+            <a href="#vision" class="block py-2 text-white">Visi Misi</a>
+            <a href="programs.html" class="block py-2 text-white">Program</a>
+            <a href="species.html" class="block py-2 text-white">Satwa</a>
+            <a href="donasi.html" class="block py-2 text-white">Donasi</a>
+            <a href="org.html" class="block py-2 text-amber-300 font-bold">Organisasi</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-20 text-center px-6 max-w-4xl mx-auto">
+        <h2 class="text-5xl font-extrabold text-emerald-900 mb-4">
+            Selamat Datang di WildLife Organisation 🐾
+        </h2>
+        <p class="text-gray-600 text-lg">
+            Melindungi satwa dan hutan Indonesia melalui konservasi, edukasi, dan aksi nyata bersama.
+        </p>
+
+        <a href="org.html"
+            class="mt-6 inline-block px-8 py-3 bg-emerald-900 text-white rounded-lg hover:bg-emerald-700 transition font-medium">
+            Lihat Organisasi →
+        </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-20">
+        <h3 class="text-3xl font-bold text-emerald-900 mb-6">Tentang Kami</h3>
+        <p class="text-gray-700 leading-relaxed">
+            WildLife Organisation merupakan lembaga global yang fokus pada perlindungan satwa liar
+            dan konservasi habitat alami. Kami berkomitmen menciptakan masa depan yang berkelanjutan
+            bagi ekosistem Indonesia.
+        </p>
+    </section>
+
+    <!-- VISI MISI -->
+    <section id="vision" class="max-w-6xl mx-auto px-6 py-20">
+        <h3 class="text-3xl font-bold text-emerald-900 mb-6">Visi & Misi</h3>
+
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="bg-white shadow rounded-xl p-8">
+                <h4 class="text-2xl font-bold text-emerald-800 mb-2">Visi</h4>
+                <p class="text-gray-700">Mewujudkan dunia di mana satwa dan hutan hidup harmonis dan terlindungi.</p>
+            </div>
+
+            <div class="bg-white shadow rounded-xl p-8">
+                <h4 class="text-2xl font-bold text-emerald-800 mb-2">Misi</h4>
+                <ul class="list-disc ml-5 text-gray-700">
+                    <li>Melindungi satwa yang terancam punah</li>
+                    <li>Menjaga kelestarian hutan tropis</li>
+                    <li>Pendidikan dan kampanye lingkungan</li>
+                    <li>Membangun kolaborasi global</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-900 text-white py-6 text-center mt-10">
+        <p>&copy; 2025 WildLife Organisation — Konservasi untuk Masa Depan 🌿</p>
+    </footer>
+
+    <!-- Mobile menu script -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+            menu.classList.toggle("hidden");
+        }
+    </script>
+
+</body>
+</html>

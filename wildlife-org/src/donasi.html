@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Donasi - WildLife Org</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7faf5] font-sans text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-emerald-900 text-white py-4 px-6">
+    <a href="index.html" class="font-bold">🦉 WildLife Org</a>
+  </header>
+
+  <!-- Donasi Section -->
+  <section class="max-w-4xl mx-auto px-6 py-20">
+    <h2 class="text-4xl font-bold text-emerald-800 mb-6 text-center">Dukung Kami dengan Donasi</h2>
+    <p class="mb-8 text-center text-gray-700">Setiap kontribusi Anda membantu melindungi satwa liar dan habitatnya 🌍</p>
+
+    <!-- Paket Donasi -->
+    <div class="grid md:grid-cols-4 gap-6 mb-12">
+      <div class="bg-white p-6 rounded-lg shadow text-center hover:shadow-lg transition">
+        <h3 class="font-bold text-lg">Rp50.000</h3>
+        <p class="text-sm text-gray-600 mb-4">Edukasi 1 siswa tentang konservasi.</p>
+        <button onclick="chooseDonasi('Rp50.000')" class="px-4 py-2 bg-emerald-700 text-white rounded hover:bg-emerald-600">Pilih</button>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center hover:shadow-lg transition">
+        <h3 class="font-bold text-lg">Rp100.000</h3>
+        <p class="text-sm text-gray-600 mb-4">Menanam 2 pohon di hutan.</p>
+        <button onclick="chooseDonasi('Rp100.000')" class="px-4 py-2 bg-emerald-700 text-white rounded hover:bg-emerald-600">Pilih</button>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center hover:shadow-lg transition">
+        <h3 class="font-bold text-lg">Rp500.000</h3>
+        <p class="text-sm text-gray-600 mb-4">Perawatan satwa yang sakit.</p>
+        <button onclick="chooseDonasi('Rp500.000')" class="px-4 py-2 bg-emerald-700 text-white rounded hover:bg-emerald-600">Pilih</button>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center hover:shadow-lg transition">
+        <h3 class="font-bold text-lg">Rp1.000.000</h3>
+        <p class="text-sm text-gray-600 mb-4">Patroli konservasi selama 1 minggu.</p>
+        <button onclick="chooseDonasi('Rp1.000.000')" class="px-4 py-2 bg-emerald-700 text-white rounded hover:bg-emerald-600">Pilih</button>
+      </div>
+    </div>
+
+    <!-- Form Donasi -->
+    <div class="bg-white p-8 rounded-lg shadow">
+      <h3 class="text-2xl font-bold text-emerald-800 mb-4">Form Donasi</h3>
+      <form onsubmit="submitDonasi(event)">
+        <label class="block mb-3">
+          <span class="text-gray-700">Nama Lengkap</span>
+          <input type="text" id="nama" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+        </label>
+        <label class="block mb-3">
+          <span class="text-gray-700">Email</span>
+          <input type="email" id="email" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+        </label>
+        <label class="block mb-3">
+          <span class="text-gray-700">Nominal Donasi</span>
+          <input type="text" id="nominal" placeholder="Contoh: Rp250.000" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-emerald-500 focus:border-emerald-500">
+        </label>
+        <label class="block mb-4">
+          <span class="text-gray-700">Pesan (Opsional)</span>
+          <textarea id="pesan" rows="3" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+        </label>
+
+        <!-- Metode Pembayaran -->
+        <div class="mb-6">
+          <span class="text-gray-700">Metode Pembayaran</span>
+          <div class="mt-2 flex gap-6">
+            <label><input type="radio" name="pembayaran" value="Transfer Bank" required> Transfer Bank</label>
+            <label><input type="radio" name="pembayaran" value="E-Wallet"> E-Wallet</label>
+            <label><input type="radio" name="pembayaran" value="Kartu Kredit"> Kartu Kredit</label>
+          </div>
+        </div>
+
+        <button type="submit" class="px-6 py-3 bg-amber-400 text-emerald-900 font-semibold rounded hover:bg-amber-300">Donasi Sekarang</button>
+      </form>
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="index.html" class="inline-block px-6 py-3 bg-emerald-700 text-white rounded hover:bg-emerald-600">⬅ Kembali</a>
+    </div>
+  </section>
+
+  <!-- Modal Konfirmasi -->
+  <div id="donasiModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg max-w-md text-center">
+      <h3 class="text-2xl font-bold text-emerald-800 mb-4">Terima Kasih! 🙏</h3>
+      <p id="modalMessage" class="text-gray-700 mb-6"></p>
+      <button onclick="closeModal()" class="px-6 py-2 bg-emerald-700 text-white rounded hover:bg-emerald-600">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function chooseDonasi(nominal) {
+      document.getElementById("nominal").value = nominal;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function submitDonasi(e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const email = document.getElementById("email").value;
+      const nominal = document.getElementById("nominal").value;
+      const metode = document.querySelector("input[name='pembayaran']:checked").value;
+
+      const message = `Halo ${nama}, terima kasih atas donasi sebesar ${nominal} melalui ${metode}. Kami akan menghubungi Anda lewat email: ${email}`;
+      document.getElementById("modalMessage").innerText = message;
+      document.getElementById("donasiModal").classList.remove("hidden");
+      document.getElementById("donasiModal").classList.add("flex");
+
+      // reset form
+      document.querySelector("form").reset();
+    }
+
+    function closeModal() {
+      document.getElementById("donasiModal").classList.add("hidden");
+    }
+  </script>
+
+</body>
+</html>

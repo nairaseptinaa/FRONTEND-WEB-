@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Organisasi — WildLife Org</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7faf5] min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-emerald-900 text-white fixed w-full z-50 shadow">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold">🦉 WildLife Org</h1>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="index.html" class="hover:text-amber-300">Home</a>
+        <a href="#data" class="hover:text-amber-300">Data</a>
+        <a href="org.html" class="hover:text-amber-300 font-semibold">Organisasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pt-32 pb-20 max-w-6xl mx-auto px-6" id="data">
+
+    <!-- Tombol Kembali -->
+    <a href="index.html" 
+       class="inline-block mb-8 px-5 py-2 bg-emerald-900 text-white rounded-lg hover:bg-emerald-700 transition">
+       ← Kembali
+    </a>
+
+    <h2 class="text-4xl font-extrabold text-emerald-900 text-center mb-10">
+      🐾 Data Program Konservasi WildLife (LIVE SERVER VERSION)
+    </h2>
+
+    <div id="cards" class="grid md:grid-cols-2 gap-10"></div>
+  </section>
+
+  <!-- JS OOP -->
+  <script>
+    class Organisation {
+      constructor(name, location, type) {
+        this.name = name;
+        this.location = location;
+        this.type = type;
+      }
+      infoUmum() {
+        return `${this.name} berlokasi di ${this.location} dan bergerak dalam bidang ${this.type}.`;
+      }
+      toString() {
+        return `[ORGANISASI] ${this.name} — ${this.location}`;
+      }
+    }
+
+    class AnimalProtection extends Organisation {
+      constructor(name, location, type, animals) {
+        super(name, location, type);
+        this.animals = animals;
+      }
+      daftarSatwa() { return `Satwa yang dilindungi: ${this.animals.join(", ")}`; }
+      programUtama() { return "Program fokus: Penyelamatan satwa liar & rehabilitasi habitat."; }
+    }
+
+    class ForestConservation extends Organisation {
+      constructor(name, location, type, forestName) {
+        super(name, location, type);
+        this.forestName = forestName;
+      }
+      lokasiHutan() { return `Wilayah konservasi: ${this.forestName}`; }
+      programHutan() { return "Program utama: Reboisasi, patroli anti pembalakan liar, restorasi ekologi."; }
+    }
+
+    const animal = new AnimalProtection(
+      "WildLife Conservation Org", "Indonesia", "Perlindungan Satwa",
+      ["Harimau Sumatera", "Orangutan", "Badak Jawa"]
+    );
+
+    const forest = new ForestConservation(
+      "WildLife Conservation Org", "Indonesia", "Konservasi Hutan",
+      "Hutan Hujan Kalimantan"
+    );
+
+    const cards = document.getElementById("cards");
+    cards.innerHTML = `
+      <div class="bg-white shadow rounded-xl p-8">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-3">🐆 Animal Protection</h3>
+        <p class="mb-2">${animal.infoUmum()}</p>
+        <p class="mb-2">${animal.programUtama()}</p>
+        <p class="mb-2">${animal.daftarSatwa()}</p>
+        <p class="mt-4 text-gray-500 text-sm"><b>toString():</b> ${animal.toString()}</p>
+      </div>
+
+      <div class="bg-white shadow rounded-xl p-8">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-3">🌳 Forest Conservation</h3>
+        <p class="mb-2">${forest.infoUmum()}</p>
+        <p class="mb-2">${forest.programHutan()}</p>
+        <p class="mb-2">${forest.lokasiHutan()}</p>
+        <p class="mt-4 text-gray-500 text-sm"><b>Magic __get (simulasi):</b> Property tidak ditemukan</p>
+      </div>
+    `;
+  </script>
+
+</body>
+</html>
