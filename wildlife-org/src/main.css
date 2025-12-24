@@ -1,22 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* Import font Google (opsional) */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --color-wildlife-green: #2d5a27;
+  --color-wildlife-earth: #8b5a2b;
+}
 
-/* Style dasar */
 @layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
   body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #f7faf5; /* warna background netral */
-    color: #1f2937; /* text-gray-800 */
+    font-family: var(--font-poppins);
+    @apply bg-[#f7faf5] text-gray-800 antialiased;
   }
 }
 
-/* Komponen custom opsional */
 @layer components {
+  /* Komponen Card untuk tampilan hewan */
   .card {
-    @apply bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition;
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6 
+           hover:shadow-xl hover:-translate-y-1 transition-all duration-300;
+  }
+
+  /* Button kustom bertema alam */
+  .btn-primary {
+    @apply px-6 py-2 bg-[var(--color-wildlife-green)] text-white rounded-full 
+           font-semibold hover:bg-green-800 transition-all inline-block;
   }
 }
